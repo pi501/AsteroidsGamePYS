@@ -34,6 +34,18 @@ class Spaceship extends Floater
     {
       return myCenterY;
     }
+    public double getmypointdirection()
+    {
+      return myPointDirection;
+    }
+    public double getmyxspeed()
+    {
+      return myXspeed;
+    }
+    public double getmyyspeed()
+    {
+      return myYspeed;
+    }
     public void hyperspace()
     {
       myXspeed = 0;
