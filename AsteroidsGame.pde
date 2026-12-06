@@ -1,5 +1,6 @@
 Spaceship ship = new Spaceship();
 Star [] sky = new Star[100];
+ArrayList <Bullet> bullets = new ArrayList<Bullet>();
 ArrayList <Asteroid> Asteroid_field = new ArrayList();
 public void keyPressed()
   {
@@ -18,6 +19,10 @@ public void keyPressed()
     if (key == 'q')
     {
       ship.hyperspace(); 
+    }
+    if (key == ' ')
+    {
+      bullets.add(new Bullet(ship));
     }
   }
 public void setup() 
@@ -41,6 +46,7 @@ public void draw()
   }
   ship.show();
   ship.move();
+  
   for (int i = 0; i < 10; i++)
   {
     Asteroid_field.get(i).move();
@@ -51,5 +57,22 @@ public void draw()
       Asteroid_field.remove(i);
       Asteroid_field.add(new Asteroid());
     } 
+  }
+  for (int i = 0; i < bullets.size();i++)
+  {
+    bullets.get(i).show();
+    bullets.get(i).move();
+    for (int j = 0; j < 10; j++)
+    {
+      float distance = dist((float)bullets.get(i).getmycenterX(), (float)bullets.get(i).getmycenterY(), (float)Asteroid_field.get(j).getmycenterX(), (float)Asteroid_field.get(j).getmycenterY());
+      if (distance < 10)
+      {
+          Asteroid_field.remove(j);
+          bullets.remove(i);
+          Asteroid_field.add(new Asteroid());
+          j--;
+          break;
+      } 
+    }
   }
 }
